@@ -8,8 +8,10 @@ modules:
       files:
         - https://packages.microsoft.com/yumrepos/vscode/config.repo
         - palo.repo
+        - mlab.repo
       keys:
         - https://packages.microsoft.com/keys/microsoft.asc
+        - https://pkg.mlab.sh/mlab.asc
       copr:
         enable:
           - scottames/ghostty
@@ -40,6 +42,8 @@ modules:
         - fastfetch
         - yq
         - gitleaks
+        - inkdex
+        - inkdex-vuln
         - ripgrep
         - luarocks
         - fd
