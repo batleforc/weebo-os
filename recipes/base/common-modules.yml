@@ -44,6 +44,7 @@ modules:
         - gitleaks
         - inkdex
         - inkdex-vuln
+        - inkdex-sca
         - ripgrep
         - luarocks
         - fd
