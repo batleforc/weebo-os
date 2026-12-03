@@ -47,7 +47,7 @@ modules:
         - inkdex-sca
         - ripgrep
         - luarocks
-        - fd
+        - fd-find
 
         # utilities
         #- distrobox
