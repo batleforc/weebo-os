@@ -16,16 +16,31 @@ set -oue pipefail
 LEMONADE_VERSION="2026.49.0"
 
 FEDORA_VERSION="$(. /usr/lib/os-release && echo "${VERSION_ID}")"
-RPM_NAME="lemonade-server-${LEMONADE_VERSION}-fc${FEDORA_VERSION}.x86_64.rpm"
+BASE_URL="https://github.com/lemonade-sdk/lemonade/releases/download/v${LEMONADE_VERSION}"
 
 TEMP_DIR=$(mktemp -d)
 trap 'rm -rf "${TEMP_DIR}"' EXIT
 
-echo "Installing Lemonade Server ${LEMONADE_VERSION} (${RPM_NAME})..."
+# Upstream builds one RPM per Fedora release and usually lags a new release by
+# a few weeks. Take the newest build that is not newer than this Fedora: the
+# exact match when it exists, otherwise the previous release's RPM, whose
+# dependencies dnf still resolves against this release's repositories.
+RPM_NAME=""
+for ((fc = FEDORA_VERSION; fc >= FEDORA_VERSION - 2; fc--)); do
+  candidate="lemonade-server-${LEMONADE_VERSION}-fc${fc}.x86_64.rpm"
+  if curl -fsSL -o "${TEMP_DIR}/${candidate}" "${BASE_URL}/${candidate}"; then
+    RPM_NAME="${candidate}"
+    break
+  fi
+  echo "No ${candidate} in the release, trying an older Fedora build..."
+done
 
-curl -L --fail \
-  "https://github.com/lemonade-sdk/lemonade/releases/download/v${LEMONADE_VERSION}/${RPM_NAME}" \
-  -o "${TEMP_DIR}/${RPM_NAME}"
+if [[ -z "${RPM_NAME}" ]]; then
+  echo "No Lemonade Server ${LEMONADE_VERSION} RPM for fc${FEDORA_VERSION} or the two releases before it." >&2
+  exit 1
+fi
+
+echo "Installing Lemonade Server ${LEMONADE_VERSION} (${RPM_NAME})..."
 
 # Upstream ships the release RPMs unsigned. localpkg_gpgcheck scopes the
 # exemption to this one command-line file: dependencies pulled from the Fedora
