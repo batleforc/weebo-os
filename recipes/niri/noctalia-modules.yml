@@ -1,6 +1,6 @@
 modules:
   # Noctalia, the desktop shell for this image, in place of the Dux Modular Shell (DMS)
-  # the other niri recipes use. Fedora 44 packages it directly, so there is no
+  # the other niri recipes use. Fedora packages it directly, so there is no
   # COPR to enable and no version to pin: dnf tracks it like any other package.
   #
   # ddcutil is optional but the shell shells out to it to drive the brightness

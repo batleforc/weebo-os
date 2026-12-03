@@ -5,27 +5,22 @@ set -oue pipefail
 # Install JetBrains Toolbox
 
 JETBRAINS_TOOLBOX_VERSION="3.10.0.90010"
+ASSET="jetbrains-toolbox-${JETBRAINS_TOOLBOX_VERSION}.tar.gz"
+BASE_URL="https://download.jetbrains.com/toolbox"
+
 TEMP_DIR=$(mktemp -d)
+trap 'rm -rf "${TEMP_DIR}"' EXIT
+cd "${TEMP_DIR}"
 
 echo "Installing JetBrains Toolbox ${JETBRAINS_TOOLBOX_VERSION} from prebuilt binary..."
 
-cd "${TEMP_DIR}"
+curl -fLO "${BASE_URL}/${ASSET}"
+curl -fsSL "${BASE_URL}/${ASSET}.sha256" | sha256sum -c
+tar -xzf "${ASSET}"
 
-# Download the prebuilt binary for x86_64 Linux
-curl -fL "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${JETBRAINS_TOOLBOX_VERSION}.tar.gz" -o jetbrains-toolbox.tar.gz
-
-# Extract the binary
-tar -xzf jetbrains-toolbox.tar.gz
-
-# Install the binary in a subdirectory of /opt
+# Install in a subdirectory of /opt and expose the binary in /usr/bin
 mkdir -p /opt/jetbrains-toolbox
 cp -r jetbrains-toolbox-*/* /opt/jetbrains-toolbox/
-
-# Create a symbolic link to the binary in /usr/bin
-ln -s /opt/jetbrains-toolbox/bin/jetbrains-toolbox /usr/bin/
-
-# Clean up
-cd -
-rm -rf "${TEMP_DIR}"
+ln -sf /opt/jetbrains-toolbox/bin/jetbrains-toolbox /usr/bin/jetbrains-toolbox
 
 echo "JetBrains Toolbox installed successfully at /opt/jetbrains-toolbox and symlinked to /usr/bin/jetbrains-toolbox"

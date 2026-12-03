@@ -4,7 +4,7 @@ tasks:
   containerfile:
     desc: "Generate Containerfile for boot-c"
     vars:
-      recipe: '{{.recipe | default "recipe" }}'
+      recipe: '{{.recipe | default "niri" }}'
     cmds:
       - bluebuild generate ./recipes/{{ .recipe }}.yml -o Containerfile
   mok-stub:
@@ -19,20 +19,20 @@ tasks:
     desc: "Build boot-c oci image"
     deps: [mok-stub]
     vars:
-      recipe: '{{.recipe | default "recipe" }}'
+      recipe: '{{.recipe | default "niri" }}'
     cmds:
       - bluebuild build ./recipes/{{ .recipe }}.yml
   oci-local:
     desc: "Build boot-c oci image for local use"
     deps: [mok-stub]
     vars:
-      recipe: '{{.recipe | default "recipe" }}'
+      recipe: '{{.recipe | default "niri" }}'
     cmds:
       - bluebuild build ./recipes/{{ .recipe }}.yml --registry 10.5.0.1:8080 --push
   iso:
     desc: "Build boot-c install iso"
     vars:
-      recipe: '{{.recipe | default "recipe" }}'
+      recipe: '{{.recipe | default "niri" }}'
     cmds:
       - bluebuild generate-iso -o output/iso/ --iso-name weebo-os-{{ .recipe }}.iso recipe recipes/{{ .recipe }}.yml
   iso-remote:

@@ -22,4 +22,9 @@ jobs:
       - name: Run Updatecli
         run: updatecli compose apply
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Pull requests opened with the default GITHUB_TOKEN do not trigger
+          # other workflows, so the image build never runs on them. A PAT (or
+          # GitHub App token) stored as UPDATECLI_TOKEN makes the bluebuild
+          # workflow run on every bump; without it this falls back to the
+          # default token and PRs stay untested.
+          GITHUB_TOKEN: ${{ secrets.UPDATECLI_TOKEN || secrets.GITHUB_TOKEN }}

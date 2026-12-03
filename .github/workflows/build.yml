@@ -24,7 +24,6 @@ jobs:
       matrix:
         recipe:
           # !! Add your recipes here
-          #- recipe.yml
           - niri.yml
           - niri-13.yml
     steps:
@@ -36,10 +35,19 @@ jobs:
       # Write the Secure Boot private key (MOK) so the kernel can be signed.
       # For forks / missing secret this is an empty file and signkernel.sh
       # gracefully skips signing (image still builds, just unsigned).
+      #
+      # Outside pull requests the key is mandatory: an image built without it
+      # ships an unsigned kernel, which machines that enrolled the Weebo-OS MOK
+      # refuse to boot once they update to it.
       - name: Provision Secure Boot signing key
         env:
           SB_PRIVATE_KEY: ${{ secrets.SB_PRIVATE_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
+          if [ -z "$SB_PRIVATE_KEY" ] && [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "::error::SB_PRIVATE_KEY is empty: refusing to publish an image with an unsigned kernel."
+            exit 1
+          fi
           mkdir -p .secure_files
           printf '%s' "$SB_PRIVATE_KEY" > .secure_files/MOK.priv
 

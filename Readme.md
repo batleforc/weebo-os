@@ -115,10 +115,10 @@ is chosen by the recipe that includes it:
 
 | Recipe | Shell module |
 | --- | --- |
-| `niri.yml`, `niri-vm.yml` | `niri/dms-modules.yml` ([Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell), formerly DankMaterialShell, COPR `duxlabs/dms`) |
-| `niri-13.yml` | `niri-13/noctalia-modules.yml` ([Noctalia](https://noctalia.dev/)) |
+| `niri.yml` | `niri/dms-modules.yml` ([Dux Modular Shell](https://github.com/duxlabs-dev/dux-shell), formerly DankMaterialShell, COPR `duxlabs/dms`) |
+| `niri-13.yml` | `niri/noctalia-modules.yml` ([Noctalia](https://noctalia.dev/)) |
 
-Fedora 44 packages Noctalia itself, so there is no COPR to enable and no version
+Fedora packages Noctalia itself, so there is no COPR to enable and no version
 to pin. `ddcutil` comes along with it because the shell shells out to it to set
 the brightness of external monitors over DDC/CI.
 
