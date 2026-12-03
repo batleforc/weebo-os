@@ -1,0 +1,51 @@
+name: Upgrade Zed
+
+scms:
+  default:
+    kind: github
+    spec:
+      user: "{{ .github.user }}"
+      email: "{{ .github.email }}"
+      owner: "{{ .github.owner}}"
+      repository: "{{ .github.repository}}"
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      branch: main
+      commitusingapi: true
+
+actions:
+  bumpzed:
+    kind: github/pullrequest
+    scmid: default
+    spec:
+      title: 'ci: Bump `Zed` version to {{ source "zed" }}'
+      automerge: false
+      description: |
+        Bump `Zed` version
+        - `Zed` version: {{ source "zed" }}
+      labels:
+        - "Upgrade"
+        - "UpdateCLI"
+
+sources:
+  zed:
+    kind: githubrelease
+    scmid: default
+    spec:
+      owner: zed-industries
+      repository: zed
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      versionFilter:
+        kind: semver
+
+targets:
+  bumpzed:
+    kind: file
+    name: "Bump Zed version"
+    scmid: default
+    sourceid: zed
+    spec:
+      file: files/scripts/binary/install-zed.sh
+      matchpattern: 'ZED_VERSION=".*"'
+      replacepattern: 'ZED_VERSION="{{ source "zed" }}"'

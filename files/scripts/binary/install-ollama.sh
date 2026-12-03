@@ -2,31 +2,33 @@
 
 set -oue pipefail
 
-# Install Ollama using its official installer script
+# Install Ollama from its release tarballs, with the ROCm backend for AMD GPUs.
+#
+# The upstream install.sh is not usable in an image build: it puts the binary
+# in /usr/local/bin, which on an ostree system is /var/usrlocal and is not
+# shipped by the image, and its systemd unit and `ollama` user are created
+# imperatively. Here everything lands in /usr, and the unit and the system
+# user are declared by files/system (ollama.service, sysusers.d/ollama.conf).
+#
+# The CUDA backends (lib/ollama/cuda_v*) are left out of the generic tarball:
+# they weigh over a gigabyte and this image targets AMD hardware.
 
-echo "Installing Ollama using the official installer..."
-
-if ! command -v curl >/dev/null 2>&1; then
-  echo "curl is required to install Ollama"
-  exit 1
-fi
+OLLAMA_VERSION="v0.40.19"
+BASE_URL="https://github.com/ollama/ollama/releases/download/${OLLAMA_VERSION}"
 
 TEMP_DIR=$(mktemp -d)
 trap 'rm -rf "${TEMP_DIR}"' EXIT
+cd "${TEMP_DIR}"
 
-curl -fsSL https://ollama.com/install.sh -o "${TEMP_DIR}/install.sh"
-bash "${TEMP_DIR}/install.sh"
+echo "Installing Ollama ${OLLAMA_VERSION} (CPU + ROCm backends)..."
 
-curl -fsSL https://opencode.ai/install -o "${TEMP_DIR}/installCode.sh"
-bash "${TEMP_DIR}/installCode.sh"
+curl -fLO "${BASE_URL}/ollama-linux-amd64.tar.zst"
+curl -fLO "${BASE_URL}/ollama-linux-amd64-rocm.tar.zst"
+curl -fsSL "${BASE_URL}/sha256sum.txt" | sha256sum -c --ignore-missing
 
-# AMD GPU support (ROCm): install official Ollama ROCm build.
-echo "Installing Ollama ROCm build for AMD GPUs..."
-curl -fsSL https://ollama.com/download/ollama-linux-amd64-rocm.tar.zst | tar --zstd -x -C /usr
+tar --zstd -xf ollama-linux-amd64.tar.zst -C /usr --exclude='lib/ollama/cuda_v*'
+tar --zstd -xf ollama-linux-amd64-rocm.tar.zst -C /usr
 
-# Allow Ollama service user to access GPU devices.
-if id ollama >/dev/null 2>&1; then
-  usermod -a -G video,render ollama || true
-fi
+/usr/bin/ollama --version || true
 
-echo "Ollama installed successfully."
+echo "Ollama installed successfully at /usr/bin/ollama"

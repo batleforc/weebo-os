@@ -1,0 +1,51 @@
+name: Upgrade opencode
+
+scms:
+  default:
+    kind: github
+    spec:
+      user: "{{ .github.user }}"
+      email: "{{ .github.email }}"
+      owner: "{{ .github.owner}}"
+      repository: "{{ .github.repository}}"
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      branch: main
+      commitusingapi: true
+
+actions:
+  bumpopencode:
+    kind: github/pullrequest
+    scmid: default
+    spec:
+      title: 'ci: Bump `opencode` version to {{ source "opencode" }}'
+      automerge: false
+      description: |
+        Bump `opencode` version
+        - `opencode` version: {{ source "opencode" }}
+      labels:
+        - "Upgrade"
+        - "UpdateCLI"
+
+sources:
+  opencode:
+    kind: githubrelease
+    scmid: default
+    spec:
+      owner: anomalyco
+      repository: opencode
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      versionFilter:
+        kind: semver
+
+targets:
+  bumpopencode:
+    kind: file
+    name: "Bump opencode version"
+    scmid: default
+    sourceid: opencode
+    spec:
+      file: files/scripts/binary/install-opencode.sh
+      matchpattern: 'OPENCODE_VERSION=".*"'
+      replacepattern: 'OPENCODE_VERSION="{{ source "opencode" }}"'

@@ -20,9 +20,10 @@ modules:
         - dms
         - ddcutil
         - qt6-qtmultimedia
+  # matugen generates the Material You palette DMS themes itself from.
   - type: script
     scripts:
-      - niri/init.sh
+      - binary/install-matugen.sh
   - type: systemd
     user:
       enabled:

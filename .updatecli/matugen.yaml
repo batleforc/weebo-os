@@ -1,0 +1,51 @@
+name: Upgrade matugen
+
+scms:
+  default:
+    kind: github
+    spec:
+      user: "{{ .github.user }}"
+      email: "{{ .github.email }}"
+      owner: "{{ .github.owner}}"
+      repository: "{{ .github.repository}}"
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      branch: main
+      commitusingapi: true
+
+actions:
+  bumpmatugen:
+    kind: github/pullrequest
+    scmid: default
+    spec:
+      title: 'ci: Bump `matugen` version to {{ source "matugen" }}'
+      automerge: false
+      description: |
+        Bump `matugen` version
+        - `matugen` version: {{ source "matugen" }}
+      labels:
+        - "Upgrade"
+        - "UpdateCLI"
+
+sources:
+  matugen:
+    kind: githubrelease
+    scmid: default
+    spec:
+      owner: InioX
+      repository: matugen
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      versionFilter:
+        kind: semver
+
+targets:
+  bumpmatugen:
+    kind: file
+    name: "Bump matugen version"
+    scmid: default
+    sourceid: matugen
+    spec:
+      file: files/scripts/binary/install-matugen.sh
+      matchpattern: 'MATUGEN_VERSION=".*"'
+      replacepattern: 'MATUGEN_VERSION="{{ source "matugen" }}"'

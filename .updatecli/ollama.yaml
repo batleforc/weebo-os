@@ -1,0 +1,51 @@
+name: Upgrade Ollama
+
+scms:
+  default:
+    kind: github
+    spec:
+      user: "{{ .github.user }}"
+      email: "{{ .github.email }}"
+      owner: "{{ .github.owner}}"
+      repository: "{{ .github.repository}}"
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      branch: main
+      commitusingapi: true
+
+actions:
+  bumpollama:
+    kind: github/pullrequest
+    scmid: default
+    spec:
+      title: 'ci: Bump `Ollama` version to {{ source "ollama" }}'
+      automerge: false
+      description: |
+        Bump `Ollama` version
+        - `Ollama` version: {{ source "ollama" }}
+      labels:
+        - "Upgrade"
+        - "UpdateCLI"
+
+sources:
+  ollama:
+    kind: githubrelease
+    scmid: default
+    spec:
+      owner: ollama
+      repository: ollama
+      token: "{{ requiredEnv .github.token }}"
+      username: "{{ .github.username }}"
+      versionFilter:
+        kind: semver
+
+targets:
+  bumpollama:
+    kind: file
+    name: "Bump Ollama version"
+    scmid: default
+    sourceid: ollama
+    spec:
+      file: files/scripts/binary/install-ollama.sh
+      matchpattern: 'OLLAMA_VERSION=".*"'
+      replacepattern: 'OLLAMA_VERSION="{{ source "ollama" }}"'

@@ -79,3 +79,23 @@ policies:
       - .updatecli/postmortem.yaml
     values:
       - .updatecli/vars.yaml
+  - name: ollama
+    config:
+      - .updatecli/ollama.yaml
+    values:
+      - .updatecli/vars.yaml
+  - name: opencode
+    config:
+      - .updatecli/opencode.yaml
+    values:
+      - .updatecli/vars.yaml
+  - name: zed
+    config:
+      - .updatecli/zed.yaml
+    values:
+      - .updatecli/vars.yaml
+  - name: matugen
+    config:
+      - .updatecli/matugen.yaml
+    values:
+      - .updatecli/vars.yaml

@@ -194,6 +194,7 @@ modules:
       - binary/install-openlogi.sh
       - binary/install-headsetcontrol.sh
       - binary/install-ollama.sh
+      - binary/install-opencode.sh
       - binary/install-zed.sh
       - binary/install-zen.sh
       - binary/install-resumectl.sh
@@ -211,6 +212,10 @@ modules:
         # replaces Solaar, which autostarted for every user from /etc/xdg; the
         # two would fight over the same receiver, so Solaar is not installed.
         - openlogi-agent.service
+    system:
+      enabled:
+        # Unit and user shipped in files/system, binary by binary/install-ollama.sh
+        - ollama.service
 
   # Secure Boot: sign the kernel with the Weebo-OS MOK
   - from-file: base/secureboot-modules.yml

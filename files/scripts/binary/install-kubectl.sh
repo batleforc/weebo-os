@@ -2,44 +2,36 @@
 
 set -oue pipefail
 
-# Install kubectl, Krew, K9S from prebuilt binary
+# Install kubectl and K9S from prebuilt binaries.
+#
+# Krew is not installed here: it installs itself into $HOME/.krew, which
+# during an image build is root's home and is not shipped. Use it per user
+# (e.g. through mise).
 
 KUBECTL_VERSION="v1.37.3"
 K9S_VERSION="v0.51.0"
 
 TEMP_DIR=$(mktemp -d)
-
-echo "Installing kubectl ${KUBECTL_VERSION}, Krew latest, K9S ${K9S_VERSION} from prebuilt binaries..."
+trap 'rm -rf "${TEMP_DIR}"' EXIT
 cd "${TEMP_DIR}"
-# Install kubectl
 
+echo "Installing kubectl ${KUBECTL_VERSION} and K9S ${K9S_VERSION} from prebuilt binaries..."
+
+# kubectl: the .sha256 file holds the bare hash
 curl -fLO "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+echo "$(curl -fsSL "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256")  kubectl" | sha256sum -c
 install -m 755 kubectl /usr/bin/kubectl
 echo "kubectl installed successfully at /usr/bin/kubectl"
 
-# Install Krew
-(
-  set -x; cd "$(mktemp -d)" &&
-  OS="$(uname | tr '[:upper:]' '[:lower:]')" &&
-  ARCH="$(uname -m | sed -e 's/x86_64/amd64/' -e 's/\(arm\)\(64\)\?.*/\1\2/' -e 's/aarch64$/arm64/')" &&
-  KREW="krew-${OS}_${ARCH}" &&
-  curl -fsSLO "https://github.com/kubernetes-sigs/krew/releases/latest/download/${KREW}.tar.gz" &&
-  tar zxvf "${KREW}.tar.gz" &&
-  ./"${KREW}" install krew
-)
-echo "Krew installed successfully"
-
-# Install K9S
-curl -fLO "https://github.com/derailed/k9s/releases/download/${K9S_VERSION}/k9s_Linux_amd64.tar.gz"
+# K9S
+K9S_URL="https://github.com/derailed/k9s/releases/download/${K9S_VERSION}"
+curl -fLO "${K9S_URL}/k9s_Linux_amd64.tar.gz"
+curl -fsSL "${K9S_URL}/checksums.sha256" | sha256sum -c --ignore-missing
 tar -xzf k9s_Linux_amd64.tar.gz
 install -m 755 k9s /usr/bin/k9s
 echo "K9S installed successfully at /usr/bin/k9s"
 
-# Setup bash completion for kubectl and K9S
+# Bash completion for kubectl
 kubectl completion bash > /etc/bash_completion.d/kubectl
 
-# Clean up
-cd -
-rm -rf "${TEMP_DIR}"
-
-echo "Installation of kubectl, Krew, and K9S completed successfully."
+echo "Installation of kubectl and K9S completed successfully."
