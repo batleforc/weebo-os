@@ -5,7 +5,7 @@ set -oue pipefail
 # Install opencode from its release tarball. The upstream installer targets
 # $HOME, which during an image build is root's home and is not shipped.
 
-OPENCODE_VERSION="v2.4.4"
+OPENCODE_VERSION="v2.4.5"
 ASSET="opencode-linux-x64.tar.gz"
 BASE_URL="https://github.com/anomalyco/opencode/releases/download/${OPENCODE_VERSION}"
 
