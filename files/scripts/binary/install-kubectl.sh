@@ -9,7 +9,7 @@ set -oue pipefail
 # (e.g. through mise).
 
 KUBECTL_VERSION="v1.37.3"
-K9S_VERSION="v0.51.0"
+K9S_VERSION="v0.60.0"
 
 TEMP_DIR=$(mktemp -d)
 trap 'rm -rf "${TEMP_DIR}"' EXIT
