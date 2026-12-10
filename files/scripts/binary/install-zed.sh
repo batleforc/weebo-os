@@ -7,7 +7,7 @@ set -oue pipefail
 # This mirrors what it does, rooted at /opt instead (BlueBuild's optfix moves
 # /opt/zed.app to /usr/lib/opt at build time).
 
-ZED_VERSION="v1.31.0"
+ZED_VERSION="v1.32.0"
 ASSET="zed-linux-x86_64.tar.gz"
 
 TEMP_DIR="$(mktemp -d)"
