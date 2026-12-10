@@ -13,7 +13,7 @@ set -oue pipefail
 # first use into the user's cache. NPU offload on Linux goes through
 # FastFlowLM, which needs an XDNA2 part - see install-fastflowlm.sh.
 
-LEMONADE_VERSION="2026.49.0"
+LEMONADE_VERSION="2026.50.10"
 
 FEDORA_VERSION="$(. /usr/lib/os-release && echo "${VERSION_ID}")"
 BASE_URL="https://github.com/lemonade-sdk/lemonade/releases/download/v${LEMONADE_VERSION}"
