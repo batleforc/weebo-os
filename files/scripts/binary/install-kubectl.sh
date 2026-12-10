@@ -8,8 +8,8 @@ set -oue pipefail
 # during an image build is root's home and is not shipped. Use it per user
 # (e.g. through mise).
 
-KUBECTL_VERSION="v1.37.3"
-K9S_VERSION="v0.51.0"
+KUBECTL_VERSION="v1.37.4"
+K9S_VERSION="v0.60.0"
 
 TEMP_DIR=$(mktemp -d)
 trap 'rm -rf "${TEMP_DIR}"' EXIT
