@@ -4,7 +4,7 @@ set -oue pipefail
 
 # Install Netbird (daemon + UI) from prebuilt binaries
 
-NETBIRD_VERSION="0.85.0"
+NETBIRD_VERSION="0.85.1"
 BASE_URL="https://github.com/netbirdio/netbird/releases/download/v${NETBIRD_VERSION}"
 
 TEMP_DIR=$(mktemp -d)
