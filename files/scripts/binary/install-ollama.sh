@@ -13,7 +13,7 @@ set -oue pipefail
 # The CUDA backends (lib/ollama/cuda_v*) are left out of the generic tarball:
 # they weigh over a gigabyte and this image targets AMD hardware.
 
-OLLAMA_VERSION="v0.40.19"
+OLLAMA_VERSION="v0.40.22"
 BASE_URL="https://github.com/ollama/ollama/releases/download/${OLLAMA_VERSION}"
 
 TEMP_DIR=$(mktemp -d)
