@@ -7,7 +7,7 @@ set -oue pipefail
 # (3.1.0, built for Fedora 43) that only knew sidetone and inactive time on the
 # Logitech G PRO X 2 LIGHTSPEED. Upstream 4.x adds its battery and equalizer.
 # The RPM ships /usr/lib/udev/rules.d/70-headsets.rules for hidraw access.
-HEADSETCONTROL_VERSION="4.3.0"
+HEADSETCONTROL_VERSION="4.4.0"
 HEADSETCONTROL_REPO="Sapd/HeadsetControl"
 TEMP_DIR="$(mktemp -d)"
 
