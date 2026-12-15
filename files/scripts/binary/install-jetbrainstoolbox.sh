@@ -4,7 +4,7 @@ set -oue pipefail
 
 # Install JetBrains Toolbox
 
-JETBRAINS_TOOLBOX_VERSION="3.10.0.90010"
+JETBRAINS_TOOLBOX_VERSION="3.10.1.90348"
 ASSET="jetbrains-toolbox-${JETBRAINS_TOOLBOX_VERSION}.tar.gz"
 BASE_URL="https://download.jetbrains.com/toolbox"
 
