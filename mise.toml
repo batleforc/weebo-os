@@ -1,4 +1,4 @@
 [tools]
 claude = "latest"
 cocogitto = "latest"
-"github:mlab-sh/postmortem" = "2.9.3"
+"github:mlab-sh/postmortem" = "2.10.0"
