@@ -8,7 +8,7 @@ set -oue pipefail
 # bin/rmux is a thin launcher that execs ../libexec/rmux/rmux, so the tree is
 # installed under /usr as a whole rather than copying a single binary.
 
-RMUX_VERSION="v0.11.0"
+RMUX_VERSION="v0.11.1"
 VERSION="${RMUX_VERSION#v}"
 ASSET="rmux-${VERSION}-linux-x86_64.tar.gz"
 BASE_URL="https://github.com/Helvesec/rmux/releases/download/${RMUX_VERSION}"
