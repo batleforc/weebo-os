@@ -5,7 +5,7 @@ set -oue pipefail
 # Install OpenLogi, the Logitech HID++ companion (DPI, report rate, SmartShift…).
 # It replaces Solaar: its own udev rule (/etc/udev/rules.d/70-openlogi.rules)
 # grants the seat user the hidraw/uinput access solaar-udev used to provide.
-OPENLOGI_VERSION="0.9.0"
+OPENLOGI_VERSION="0.9.1"
 OPENLOGI_REPO="AprilNEA/OpenLogi"
 ASSET="openlogi-v${OPENLOGI_VERSION}-linux-amd64.rpm"
 BASE_URL="https://github.com/${OPENLOGI_REPO}/releases/download/v${OPENLOGI_VERSION}"
